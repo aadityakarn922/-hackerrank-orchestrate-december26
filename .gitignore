@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyo
+*.pyd
+*.pyc
+.pytest_cache/
+.coverage
+.tox/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+virtualenv/
+*.venv/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.env
+*.key
+*.pem
+*.crt
+
+# IDE & editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local caches & traces (generated, disposable)
+code/traces/vision_cache/
+code/traces/agent_trace.jsonl
+code/traces/run_summary.json
+
+# Unrelated session artifacts (from different project)
+agent-trace/
+
+# Stray generated files at root (dataset has its own copies)
+delivery_report.sqlite
+output.csv
+
+# Logs
+*.log
+log.txt
+
+# OS
+Thumbs.db

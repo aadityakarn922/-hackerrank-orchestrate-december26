@@ -1,0 +1,8 @@
+# HackerRank Orchestrate December 2026 - Python Dependencies
+#
+# Standard library only for deterministic mode:
+#   argparse, collections, csv, datetime, dataclasses, hashlib, json, math,
+#   os, pathlib, re, sqlite3, sys, time, typing
+#
+# Enhanced mode (optional, requires GEMINI_API_KEY):
+google-genai>=1.0.0
