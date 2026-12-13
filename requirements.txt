@@ -6,3 +6,8 @@
 #
 # Enhanced mode (optional, requires GEMINI_API_KEY):
 google-genai>=1.0.0
+
+# Streamlit Frontend
+streamlit>=1.30.0
+plotly>=5.18.0
+pandas>=2.0.0
