@@ -67,16 +67,44 @@ def is_fundable(metric: dict[str, Any]) -> bool:
     net value, would spend the client's money for no return.  "Never force
     spending when evidence does not support an allocation" means those
     placements stay unallocated.
+
+    Additional uncertainty-aware rules (Feature 4):
+    - CPO with very wide confidence intervals or pending outcomes is treated
+      as insufficient evidence, not fundable.
+    - Zero outcomes with spend is never fundable (conservation of money).
+    - Pending outcome reports must resolve before funding.
     """
     primary = metric["primary"]
     if primary["status"] != "confirmed" or primary["value"] is None:
         return False
     if primary["name"] == "cost_per_outcome" and float(primary["value"]) <= 0:
         return False
-    if primary["name"] == "max_confirmed_outcomes" and int(primary["value"]) <= 0:
+    if primary["name"] == "max_confirmed_outcomes" and int(primary["value"] or 0) <= 0:
         return False
-    if primary["name"] == "net_value" and float(primary["value"]) <= 0:
+    if primary["name"] == "net_value" and float(primary["value"] or 0) <= 0:
         return False
+
+    # --- Uncertainty-aware checks (Feature 4) ---
+    # CPO with pending outcomes cannot be funded
+    if metric["_meta"].get("outcome_pending") and not metric["_meta"].get("outcome_confirmed"):
+        return False
+
+    # Very wide CPO CI: if CI width exceeds 5x the point estimate, treat as uncertain
+    cpo_text = metric.get("cpo_text", "")
+    if cpo_text and "95% CI" in cpo_text:
+        import re
+        ci_match = re.search(r"95% CI:\s*\$?([\d.]+)[–-]\$?([\d.]+)/outcome", cpo_text)
+        if ci_match:
+            lo, hi = float(ci_match.group(1)), float(ci_match.group(2))
+            point = float(primary["value"])
+            if point > 0 and (hi - lo) > 5 * point:
+                # CI is very wide relative to point estimate → insufficient evidence
+                return False
+
+    # Zero outcomes with spend: never fund (conservation of money rule)
+    if metric.get("qualifying_outcomes") == 0 and metric.get("spend_usd", 0) > 0:
+        return False
+
     return (
         metric["secondary"]["status"] == "confirmed"
         and metric["secondary"]["meets_limit"] is True
@@ -100,6 +128,41 @@ def excluded_reason(metric: dict[str, Any]) -> str:
         return "settled at 0 confirmed outcomes"
     if primary["name"] == "net_value" and float(primary["value"] or 0) <= 0:
         return f"net contribution is ${float(primary['value'] or 0):.2f}"
+
+    # --- Uncertainty-aware reasons (Feature 4) ---
+    # These take priority as they are the primary funding gates
+    cpo_text = metric.get("cpo_text", "")
+    if cpo_text and "95% CI" in cpo_text:
+        import re
+        ci_match = re.search(r"95% CI:\s*\$?([\d.]+)[–-]\$?([\d.]+)/outcome", cpo_text)
+        if ci_match:
+            lo, hi = float(ci_match.group(1)), float(ci_match.group(2))
+            point = float(primary["value"])
+            if point > 0 and (hi - lo) > 5 * point:
+                ci_width = hi - lo
+                return (f"CPO ${point:.2f}/outcome has very wide 95% CI (${lo:.2f}–${hi:.2f}/outcome, "
+                        f"width ${ci_width:.2f}) — insufficient evidence for funding")
+
+    # Pending outcomes: waiting for data resolution
+    if metric["_meta"].get("outcome_pending") and not metric["_meta"].get("outcome_confirmed"):
+        return "primary outcome has pending reports; funding pending data resolution"
+
+    # Zero outcomes with spend: conservation of money
+    if metric.get("qualifying_outcomes") == 0 and metric.get("spend_usd", 0) > 0:
+        return (f"${float(metric['spend_usd']):.2f} spent at 0 qualifying outcomes; "
+                "money conservation rule prevents funding")
+
+    # Very wide CPO CI (mild): CI wider than point estimate
+    if cpo_text and "95% CI" in cpo_text:
+        import re
+        ci_match = re.search(r"95% CI:\s*\$?([\d.]+)[–-]\$?([\d.]+)/outcome", cpo_text)
+        if ci_match:
+            lo, hi = float(ci_match.group(1)), float(ci_match.group(2))
+            point = float(primary["value"])
+            if point > 0 and (hi - lo) > point:
+                return f"CPO ${point:.2f}/outcome but 95% CI spans ${lo:.2f}–${hi:.2f}/outcome"
+
+    # Secondary metric checks (after uncertainty gates)
     if metric["secondary"]["status"] == "pending":
         return f"{metric['secondary']['name']} is still pending"
     if metric["secondary"]["status"] == "partial_window":
@@ -108,8 +171,7 @@ def excluded_reason(metric: dict[str, Any]) -> str:
         return f"{metric['secondary']['name']} is unavailable"
     if metric["secondary"]["meets_limit"] is False:
         return f"{metric['secondary']['name']} misses the {metric['secondary']['limit']}% limit"
-    if metric["_meta"]["capacity"] <= 0:
-        return "no signed spend capacity is effective today"
+
     return "not fundable"
 
 

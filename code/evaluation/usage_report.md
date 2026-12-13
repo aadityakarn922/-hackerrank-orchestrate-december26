@@ -3,7 +3,7 @@
 ## Run
 
 - Requests scored: **500**
-- Wall time: **0.5s** (0.9 ms per request)
+- Wall time: **0.5s** (1.0 ms per request)
 - Execution model: deterministic rule engine in `code/agent/` (Python standard library only)
 
 ## Models and tokens

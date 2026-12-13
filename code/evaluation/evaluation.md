@@ -94,7 +94,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_01 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-01-27
 - allocated $115.00, left $51.00 unallocated
-- validated 13 citations against the archive
+- validated 14 citations against the archive
 
 ### case_52 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -115,7 +115,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_10 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-08-19
 - allocated $60.00, left $60.00 unallocated
-- validated 9 citations against the archive
+- validated 10 citations against the archive
 
 ### case_57 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -192,7 +192,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_20 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-09-27
 - allocated $125.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_70 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -206,14 +206,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_25 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-07-16
 - allocated $150.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_72 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_19 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-21
 - allocated $120.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_73 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -255,7 +255,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_20 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-09-25
 - allocated $125.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_80 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -276,7 +276,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_29 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-10-06
 - allocated $110.00, left $15.00 unallocated
-- validated 22 citations against the archive
+- validated 23 citations against the archive
 
 ### case_83 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -297,7 +297,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_27 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-05-07
 - allocated $160.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_87 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -311,7 +311,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_01 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-01-27
 - allocated $149.00, left $17.00 unallocated
-- validated 13 citations against the archive
+- validated 14 citations against the archive
 
 ### case_89 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -332,14 +332,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_13 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-04-07
 - allocated $147.00, left $27.00 unallocated
-- validated 23 citations against the archive
+- validated 24 citations against the archive
 
 ### case_93 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_08 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-06
 - allocated $155.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_94 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -360,7 +360,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_27 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-05-05
 - allocated $160.00, left $0.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_101 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -388,7 +388,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_25 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-07-18
 - allocated $150.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_107 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -402,7 +402,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_13 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-04-07
 - allocated $67.00, left $68.00 unallocated
-- validated 9 citations against the archive
+- validated 10 citations against the archive
 
 ### case_111 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -423,7 +423,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_13 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-04-07
 - allocated $109.00, left $65.00 unallocated
-- validated 23 citations against the archive
+- validated 24 citations against the archive
 
 ### case_114 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -465,21 +465,21 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_12 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-01-13
 - allocated $65.00, left $65.00 unallocated
-- validated 9 citations against the archive
+- validated 10 citations against the archive
 
 ### case_121 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_20 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-09-23
 - allocated $122.00, left $62.00 unallocated
-- validated 13 citations against the archive
+- validated 14 citations against the archive
 
 ### case_122 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_22 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-07-22
 - allocated $139.00, left $37.00 unallocated
-- validated 13 citations against the archive
+- validated 14 citations against the archive
 
 ### case_123 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -493,21 +493,21 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_24 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-02-04
 - allocated $72.00, left $73.00 unallocated
-- validated 9 citations against the archive
+- validated 10 citations against the archive
 
 ### case_126 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_24 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-02-06
 - allocated $145.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_127 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_06 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-03-13
 - allocated $145.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_128 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -528,7 +528,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_02 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-12-20
 - allocated $125.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_132 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -598,7 +598,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_24 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-02-04
 - allocated $145.00, left $0.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_145 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -654,7 +654,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_12 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-01-13
 - allocated $153.00, left $43.00 unallocated
-- validated 23 citations against the archive
+- validated 24 citations against the archive
 
 ### case_155 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -689,7 +689,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_04 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-12-13
 - allocated $135.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_161 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -717,7 +717,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_29 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-10-06
 - allocated $125.00, left $0.00 unallocated
-- validated 22 citations against the archive
+- validated 23 citations against the archive
 
 ### case_166 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -731,7 +731,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_06 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-03-11
 - allocated $72.00, left $73.00 unallocated
-- validated 9 citations against the archive
+- validated 10 citations against the archive
 
 ### case_169 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -745,7 +745,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_23 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-10-25
 - allocated $140.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_171 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -759,7 +759,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_17 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-04-22
 - allocated $77.00, left $78.00 unallocated
-- validated 9 citations against the archive
+- validated 10 citations against the archive
 
 ### case_173 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -780,7 +780,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_09 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-03-28
 - allocated $160.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_177 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -815,7 +815,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_12 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-01-13
 - allocated $133.00, left $63.00 unallocated
-- validated 23 citations against the archive
+- validated 24 citations against the archive
 
 ### case_183 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -850,7 +850,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_22 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-07-26
 - allocated $135.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_191 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -864,21 +864,21 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_25 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-07-16
 - allocated $150.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_193 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_22 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-07-26
 - allocated $135.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_195 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_27 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-05-05
 - allocated $150.00, left $10.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_196 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -934,14 +934,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_14 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-09-15
 - allocated $140.00, left $0.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_207 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_28 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-08-25
 - allocated $105.00, left $15.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_208 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1004,7 +1004,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_09 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-03-26
 - allocated $160.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_217 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1025,14 +1025,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_03 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-06-05
 - allocated $130.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_221 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_30 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-11
 - allocated $115.00, left $15.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_222 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1046,7 +1046,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_21 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-10-14
 - allocated $120.00, left $10.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_225 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1074,14 +1074,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_24 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-02-06
 - allocated $145.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_229 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_04 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-12-13
 - allocated $135.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_231 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1102,7 +1102,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_06 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-03-11
 - allocated $171.00, left $44.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_234 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1123,7 +1123,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_03 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-06-04
 - allocated $130.00, left $0.00 unallocated
-- validated 10 citations against the archive
+- validated 11 citations against the archive
 
 ### case_237 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1151,7 +1151,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_05 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-02-20
 - allocated $140.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_242 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1186,7 +1186,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_29 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-10-08
 - allocated $125.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_247 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1200,7 +1200,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_03 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-06-05
 - allocated $130.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_250 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1284,7 +1284,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_05 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-02-18
 - allocated $140.00, left $0.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_265 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1312,7 +1312,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_30 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-13
 - allocated $130.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_270 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1368,7 +1368,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_29 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-10-06
 - allocated $62.00, left $63.00 unallocated
-- validated 9 citations against the archive
+- validated 10 citations against the archive
 
 ### case_282 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1382,7 +1382,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_09 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-03-28
 - allocated $160.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_285 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1480,7 +1480,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_23 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-10-25
 - allocated $140.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_302 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1508,7 +1508,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_01 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-01-29
 - allocated $120.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_306 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1557,7 +1557,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_18 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-07-01
 - allocated $160.00, left $0.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_314 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1599,14 +1599,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_08 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-11-04
 - allocated $155.00, left $0.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_320 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_25 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-07-14
 - allocated $140.00, left $10.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_322 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1648,7 +1648,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_25 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-07-14
 - allocated $150.00, left $0.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_329 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1669,21 +1669,21 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_19 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-21
 - allocated $120.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_332 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_10 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-08-19
 - allocated $105.00, left $15.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_333 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_16 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-05-19
 - allocated $135.00, left $15.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_334 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1788,7 +1788,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_06 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-03-11
 - allocated $144.00, left $71.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_353 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1809,7 +1809,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_30 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-14
 - allocated $130.00, left $0.00 unallocated
-- validated 9 citations against the archive
+- validated 10 citations against the archive
 
 ### case_358 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1823,7 +1823,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_25 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-07-18
 - allocated $150.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_360 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1886,7 +1886,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_17 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-04-26
 - allocated $155.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_372 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1900,28 +1900,28 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_07 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-05-13
 - allocated $170.00, left $37.00 unallocated
-- validated 17 citations against the archive
+- validated 18 citations against the archive
 
 ### case_375 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_24 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-02-04
 - allocated $130.00, left $15.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_376 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_23 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-10-23
 - allocated $140.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_377 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_03 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-06-06
 - allocated $130.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_378 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1935,7 +1935,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_29 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-10-08
 - allocated $125.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_380 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1956,14 +1956,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_19 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-17
 - allocated $120.00, left $0.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_384 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_20 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-09-27
 - allocated $125.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_385 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1977,7 +1977,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_23 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-10-21
 - allocated $140.00, left $0.00 unallocated
-- validated 22 citations against the archive
+- validated 23 citations against the archive
 
 ### case_387 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -1991,7 +1991,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_19 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-19
 - allocated $120.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_389 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2012,14 +2012,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_18 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-07-03
 - allocated $160.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_392 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_05 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-02-18
 - allocated $125.00, left $15.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_393 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2033,7 +2033,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_03 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-06-05
 - allocated $130.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_395 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2054,7 +2054,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_27 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-05-07
 - allocated $160.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_398 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2082,21 +2082,21 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_10 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-08-19
 - allocated $120.00, left $0.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_402 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_15 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-12-16
 - allocated $135.00, left $10.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_404 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_15 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-12-16
 - allocated $145.00, left $0.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_406 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2124,7 +2124,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_01 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-01-29
 - allocated $120.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_411 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2138,7 +2138,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_03 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-06-05
 - allocated $130.00, left $0.00 unallocated
-- validated 9 citations against the archive
+- validated 10 citations against the archive
 
 ### case_413 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2152,7 +2152,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_20 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-09-23
 - allocated $143.00, left $41.00 unallocated
-- validated 13 citations against the archive
+- validated 14 citations against the archive
 
 ### case_415 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2166,7 +2166,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_23 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-10-21
 - allocated $125.00, left $15.00 unallocated
-- validated 22 citations against the archive
+- validated 23 citations against the archive
 
 ### case_417 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2285,7 +2285,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_18 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-07-03
 - allocated $160.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_436 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2348,7 +2348,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_22 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-07-22
 - allocated $122.00, left $54.00 unallocated
-- validated 13 citations against the archive
+- validated 14 citations against the archive
 
 ### case_447 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2404,21 +2404,21 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_08 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-06
 - allocated $155.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_455 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_19 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-19
 - allocated $120.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_456 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_09 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-03-26
 - allocated $160.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_457 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2481,7 +2481,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_08 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-11-04
 - allocated $145.00, left $10.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_466 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2579,7 +2579,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_22 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-07-22
 - allocated $67.00, left $68.00 unallocated
-- validated 9 citations against the archive
+- validated 10 citations against the archive
 
 ### case_483 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2628,7 +2628,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_17 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-04-22
 - allocated $163.00, left $41.00 unallocated
-- validated 22 citations against the archive
+- validated 23 citations against the archive
 
 ### case_491 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2649,14 +2649,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_02 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-12-20
 - allocated $125.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_495 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_28 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-08-25
 - allocated $120.00, left $0.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_497 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2684,7 +2684,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_30 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-11
 - allocated $130.00, left $0.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_501 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2754,7 +2754,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_16 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-05-19
 - allocated $150.00, left $0.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_516 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2810,7 +2810,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_19 and 2 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-17
 - allocated $105.00, left $15.00 unallocated
-- validated 12 citations against the archive
+- validated 13 citations against the archive
 
 ### case_525 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2859,7 +2859,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_09 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-03-24
 - allocated $150.00, left $10.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_534 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2880,7 +2880,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_23 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-10-23
 - allocated $140.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_537 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -2908,7 +2908,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_30 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-14
 - allocated $130.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_542 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -3069,14 +3069,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_03 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-06-04
 - allocated $130.00, left $0.00 unallocated
-- validated 10 citations against the archive
+- validated 11 citations against the archive
 
 ### case_571 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_04 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-12-09
 - allocated $67.00, left $68.00 unallocated
-- validated 9 citations against the archive
+- validated 10 citations against the archive
 
 ### case_572 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -3125,14 +3125,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_23 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-10-21
 - allocated $70.00, left $70.00 unallocated
-- validated 9 citations against the archive
+- validated 10 citations against the archive
 
 ### case_579 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_05 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-02-20
 - allocated $140.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_580 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -3188,7 +3188,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_20 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-09-25
 - allocated $125.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_589 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -3216,7 +3216,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_17 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-04-22
 - allocated $147.00, left $57.00 unallocated
-- validated 22 citations against the archive
+- validated 23 citations against the archive
 
 ### case_593 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -3251,7 +3251,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_07 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-05-13
 - allocated $142.00, left $65.00 unallocated
-- validated 17 citations against the archive
+- validated 18 citations against the archive
 
 ### case_599 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -3265,14 +3265,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_14 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-09-15
 - allocated $130.00, left $10.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_601 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_03 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-06-06
 - allocated $130.00, left $0.00 unallocated
-- validated 8 citations against the archive
+- validated 9 citations against the archive
 
 ### case_602 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -3349,7 +3349,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_06 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-03-13
 - allocated $145.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_613 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -3377,7 +3377,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_09 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-03-24
 - allocated $160.00, left $0.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_619 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -3433,14 +3433,14 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_30 and 1 eligible scope(s)
 - computed 2 ad/scope evidence rows at 2026-11-13
 - allocated $130.00, left $0.00 unallocated
-- validated 11 citations against the archive
+- validated 12 citations against the archive
 
 ### case_628 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
 - retrieved brief campaign_18 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-07-01
 - allocated $150.00, left $10.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_629 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve
@@ -3454,7 +3454,7 @@ a real case, scope, delivery, report, limit, comparison, ad, or video segment.
 - retrieved brief campaign_21 and 2 eligible scope(s)
 - computed 3 ad/scope evidence rows at 2026-10-14
 - allocated $130.00, left $0.00 unallocated
-- validated 14 citations against the archive
+- validated 15 citations against the archive
 
 ### case_632 — PASS
 - **Verdict:** budget reconciles, funded ads clear the limit and caps, citations resolve

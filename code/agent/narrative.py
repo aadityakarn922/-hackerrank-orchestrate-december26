@@ -33,6 +33,17 @@ from .metrics import (
     unit_value_map,
 )
 from .planner import OBJECTIVE_LABELS
+from .statistics import (
+    analyze_comparison,
+    summarize_arm,
+    compare_arms,
+    _wilson_ci,
+    _two_proportion_z_test,
+    _poisson_ci,
+    _cost_per_outcome_uncertainty,
+    _secondary_metric_comparison,
+    _mde_at_80pct_power,
+)
 
 # ---------------------------------------------------------------------------
 # Small text helpers
@@ -264,6 +275,7 @@ def _arm_result(
 ) -> dict[str, Any]:
     deliveries = [archive.delivery_by_id[d] for d in delivery_ids if d in archive.delivery_by_id]
     spend = sum(float(d.get("spend_usd") or 0.0) for d in deliveries)
+    impressions = sum(int(d.get("impressions") or 0) for d in deliveries)
     outcomes = outcome_total(archive, request, deliveries)
     secondary = secondary_value(archive, request, deliveries)
     ad_ids = sorted({d["ad_id"] for d in deliveries})
@@ -278,7 +290,9 @@ def _arm_result(
         "label": label,
         "role": role,
         "spend": spend,
+        "impressions": impressions,
         "outcomes": outcomes["total"] if outcomes["confirmed"] else None,
+        "outcomes_pending": outcomes["pending"],
         "outcome_status": "confirmed" if outcomes["confirmed"] else ("pending" if outcomes["pending"] else "unavailable"),
         "outcome_report_ids": outcomes["report_ids"],
         "secondary": secondary["value"],
@@ -397,8 +411,13 @@ def _finding(
     results: list[dict[str, Any]],
     varied: list[str],
     isolated: bool,
+    statistical_summary: dict[str, Any] | None = None,
 ) -> str:
-    """Explain the measured result, the secondary limit, and the implication."""
+    """Explain the measured result, the secondary limit, and the implication.
+
+    Now includes statistical confidence intervals, hypothesis test results,
+    practical significance, and isolation/confounding status.
+    """
     limit = float(request["secondary_limit_pct"])
     operator = request["secondary_operator"]
     objective = request["objective"]
@@ -476,11 +495,150 @@ def _finding(
             "the limit, so the comparison does not justify switching today."
         )
 
-    if not isolated:
-        conclusion += (
-            " The arms changed " + ", ".join(varied) +
-            ", so the comparison supports the full ad rather than one isolated element."
-        )
+    # --- Statistical evidence integration (Feature 3: Phase 2 + Feature 4: Uncertainty-aware) ---
+    if statistical_summary is not None:
+        overall = statistical_summary.get("overall", {})
+        comparisons = statistical_summary.get("comparisons", [])
+        arm_stats = statistical_summary.get("arm_stats", [])
+
+        # 1. Confidence intervals for cost-per-outcome
+        cpo_texts = []
+        for arm in arm_stats:
+            if arm.cpo_text and arm.cpo_text != "undefined (missing data)":
+                cpo_texts.append(f"{arm.name}: {arm.cpo_text}")
+        if cpo_texts:
+            parts.append("Cost-per-outcome 95% CIs: " + "; ".join(cpo_texts))
+
+        # 2. Statistical evidence from hypothesis tests
+        for cmp in comparisons:
+            prop_test = cmp.get("prop_test")
+            if prop_test and prop_test.get("status") != "inconclusive":
+                p_val = prop_test.get("p_value")
+                z_val = prop_test.get("z")
+                ci_diff = prop_test.get("ci_diff")
+                arm_pair = cmp.get("arm_pair", ("", ""))
+                if p_val is not None:
+                    evidence = (
+                        f"Two-proportion test ({arm_pair[0]} vs {arm_pair[1]}): "
+                        f"{prop_test['status'].replace('_', ' ')} (p={p_val:.3f}, z={z_val:.2f})"
+                    )
+                    if ci_diff:
+                        evidence += f"; 95% CI for difference: [{ci_diff[0]:.3f}, {ci_diff[1]:.3f}]"
+                    parts.append(evidence)
+
+            secondary_test = cmp.get("secondary_test")
+            if secondary_test and secondary_test.get("status") != "inconclusive":
+                arm_pair = cmp.get("arm_pair", ("", ""))
+                sec_evidence = (
+                    f"Secondary metric ({arm_pair[0]} vs {arm_pair[1]}): "
+                    f"{secondary_test['status'].replace('_', ' ')} "
+                    f"(p={secondary_test.get('p_value', 'N/A'):.3f})"
+                )
+                parts.append(sec_evidence)
+
+        # 3. Practical significance and MDE
+        mde_texts = []
+        for arm in arm_stats:
+            if arm.mde_text:
+                mde_texts.append(f"{arm.name}: {arm.mde_text}")
+        if mde_texts:
+            parts.append("Minimum detectable effect at 80% power: " + "; ".join(mde_texts))
+
+        # 4. Insufficient evidence / pending outcomes
+        if overall.get("has_insufficient_evidence"):
+            pending_arms = [arm.name for arm in arm_stats if arm.cpo_status == "inconclusive_pending"]
+            if pending_arms:
+                parts.append(f"Insufficient evidence: {', '.join(pending_arms)} have small samples or pending outcomes; statistical comparison not feasible")
+
+        # 5. Isolation / confounding status
+        isolation_warnings = []
+        for cmp in comparisons:
+            warning = cmp.get("isolation_warning")
+            if warning:
+                isolation_warnings.append(warning)
+        if not isolated and varied:
+            isolation_warnings.append(
+                f"Arms changed {', '.join(varied)}; comparison reflects full ad, not isolated element"
+            )
+        if isolation_warnings:
+            parts.append("Design note: " + "; ".join(isolation_warnings))
+
+        # 6. Overall statistical verdict
+        overall_verdict = overall.get("overall_verdict", "inconclusive")
+        if overall_verdict == "better":
+            parts.append("Statistical verdict: evidence favors one arm over the other")
+        elif overall_verdict == "worse":
+            parts.append("Statistical verdict: evidence favors the other arm over the first")
+        elif overall_verdict == "inconclusive_pending":
+            parts.append("Statistical verdict: inconclusive (pending or insufficient data)")
+        else:
+            parts.append("Statistical verdict: inconclusive (no statistically significant difference detected)")
+
+        # --- Feature 4: Uncertainty-aware additions ---
+        # 7. CPO uncertainty explanations
+        for arm in arm_stats:
+            # Very wide CI: recommend waiting for more data
+            cpo_text = arm.cpo_text or ""
+            if cpo_text and "95% CI" in cpo_text:
+                ci_match = re.search(r"95% CI:\s*\$?([\d.]+)[–-]\$?([\d.]+)/outcome", cpo_text)
+                if ci_match:
+                    lo, hi = float(ci_match.group(1)), float(ci_match.group(2))
+                    point = arm.cpo_rate or 0
+                    if point > 0 and (hi - lo) > 5 * point:
+                        parts.append(
+                            f"Uncertainty note: {arm.name}'s CPO CI width (${hi - lo:.2f}) exceeds 5× the point estimate (${point:.2f}); "
+                            f"consider waiting for more data before reallocation"
+                        )
+                    elif hi - lo > point:
+                        parts.append(
+                            f"Uncertainty note: {arm.name}'s CPO CI (${lo:.2f}–${hi:.2f}/outcome) is wider than the point estimate (${point:.2f}/outcome); "
+                            f"use conservative estimates for decisions"
+                        )
+
+        # 8. Pending outcomes: note that funding is deferred
+        pending_arms_with_data = [arm.name for arm in arm_stats if arm.cpo_status == "inconclusive_pending"]
+        if pending_arms_with_data:
+            parts.append(
+                f"Pending data note: {', '.join(pending_arms_with_data)} have unresolved outcome reports; "
+                f"allocation decisions are deferred until reports settle."
+            )
+
+        # 9. Wide CI vs strong evidence distinction
+        strong_arms = []
+        weak_arms = []
+        for arm in arm_stats:
+            cpo_text = arm.cpo_text or ""
+            if cpo_text and "95% CI" in cpo_text:
+                ci_match = re.search(r"95% CI:\s*\$?([\d.]+)[–-]\$?([\d.]+)/outcome", cpo_text)
+                if ci_match:
+                    lo, hi = float(ci_match.group(1)), float(ci_match.group(2))
+                    point = arm.cpo_rate or 0
+                    if point > 0 and (hi - lo) <= point:
+                        strong_arms.append(arm.name)
+                    else:
+                        weak_arms.append(arm.name)
+            else:
+                # No CI data = uncertain by default
+                weak_arms.append(arm.name)
+        if strong_arms and weak_arms:
+            parts.append(
+                f"Evidence distinction: strongly supported arms ({', '.join(strong_arms)}) vs. "
+                f"weakly supported arms ({', '.join(weak_arms)}) — decisions favor the strongly supported."
+            )
+        elif strong_arms:
+            parts.append(
+                f"Strong evidence: {', '.join(strong_arms)} have precise CPO estimates; "
+                f"these arms are the primary basis for allocation decisions."
+            )
+        elif weak_arms:
+            parts.append(
+                f"Evidence caution: {', '.join(weak_arms)} have uncertain or missing CPO estimates; "
+                f"allocation decisions are conservative pending more data."
+            )
+    # --- End statistical integration ---
+
+    # The isolation/confounding note is now included in the statistical summary above
+    # to avoid duplication. The conclusion focuses on the actionable implication.
     return f"At the {request['as_of']} cutoff, " + "; ".join(parts) + ". " + conclusion
 
 
@@ -605,6 +763,29 @@ def analyzed_comparisons(
             for result in results
             if result["outcomes"] is not None and result["secondary"] is not None
         )
+
+        # --- Statistical analysis integration (Feature 3: Phase 2) ---
+        # Prepare arms_raw for the statistics module
+        arms_raw = []
+        for result in results:
+            arms_raw.append({
+                "name": result["label"],
+                "spend_usd": result["spend"],
+                "impressions": result.get("impressions", 0),
+                "outcomes": result["outcomes"],
+                "outcomes_pending": result.get("outcomes_pending"),
+                "secondary_num": result.get("secondary_numerator"),
+                "secondary_den": result.get("secondary_denominator"),
+            })
+        stats_result = analyze_comparison(request.get("case_id", ""), arms_raw, request)
+        # Attach statistical summary to the comparison
+        statistical_summary = {
+            "arm_stats": stats_result["arm_stats"],
+            "comparisons": stats_result["comparisons"],
+            "overall": stats_result["overall"],
+        }
+        # --- End statistical integration ---
+
         comparisons.append(
             {
                 "status": "analyzed",
@@ -612,7 +793,7 @@ def analyzed_comparisons(
                 "arms": sorted(arm_rows),
                 "varied": varied,
                 "held_fixed": held,
-                "finding": _finding(archive, request, results, varied, isolated),
+                "finding": _finding(archive, request, results, varied, isolated, statistical_summary),
                 "_results": results,
                 "_reported_on": reported_on,
                 "_isolated": isolated,
@@ -622,6 +803,7 @@ def analyzed_comparisons(
                     tuple(sorted({ad for result in results for ad in result["ad_ids"]})),
                     tuple(varied),
                 ),
+                "_statistics": statistical_summary,
             }
         )
 
@@ -1590,21 +1772,34 @@ def evidence_refs(
     comparisons: list[dict[str, Any]],
     creative: list[dict[str, Any]],
 ) -> list[dict[str, str]]:
-    """Ordered, de-duplicated citations for every claim in the plan."""
-    refs: list[tuple[str, str]] = []
+    """Ordered, de-duplicated citations for every claim in the plan.
+
+    Each ref includes an evidence_type to distinguish:
+    - "measured": directly observed from settled archive records
+    - "estimated": computed from observed data with statistical uncertainty
+    - "hypothesized": not yet measured; a proposal to test
+    - "projected": forward-looking calculation based on signed terms
+    """
+    # Use a list of dicts to include evidence_type
+    refs: list[dict[str, Any]] = []
     brief = _brief_parts(archive, request)
     limit = float(request["secondary_limit_pct"])
-    refs.append((
-        request["case_id"],
-        f"{brief['title'] or request['campaign_id']}: budget ${float(request['budget_usd']):g}, "
+    refs.append({
+        "source_id": request["case_id"],
+        "detail": f"{brief['title'] or request['campaign_id']}: budget ${float(request['budget_usd']):g}, "
         f"{limit:g}% maximum {request['secondary_metric']}, evidence cutoff {request['as_of']}.",
-    ))
+        "evidence_type": "measured",
+    })
 
     scopes = {s["scope_id"]: s for s in archive.scopes.get(request["case_id"], []) if s.get("eligible") == 1}
     for scope_id, scope in sorted(scopes.items()):
         cap = scope.get("max_spend_usd")
         cap_text = f"Spend cap ${float(cap):g}." if cap is not None else "No explicit spend cap."
-        refs.append((scope_id, f"Eligible placement in {_scope_region(scope)}. {cap_text}"))
+        refs.append({
+            "source_id": scope_id,
+            "detail": f"Eligible placement in {_scope_region(scope)}. {cap_text}",
+            "evidence_type": "measured",
+        })
 
     for key in sorted(plan["metrics"]):
         metric = plan["metrics"][key]
@@ -1614,49 +1809,56 @@ def evidence_refs(
         ad_id = metric["ad_variant_id"]
         projection = meta.get("projection") or metric.get("projection")
         if projection:
-            refs.append((
-                (meta.get("limit") or {}).get("limit_id") or request["case_id"],
-                f"{region} projection for {ad_id}: ${projection.get('reservation_price_usd'):g} "
-                f"reservation on ${projection.get('historical_spend_usd'):g} historical spend "
-                f"and {projection.get('historical_outcomes')} historical outcomes gives "
-                f"{projection.get('projected_outcomes')} projected outcomes"
-                + (
-                    f" at ${projection.get('signed_contribution_per_order_usd'):g} signed "
-                    f"contribution per order and ${projection.get('incentive_cost_usd'):g} incentive."
-                    if projection.get("signed_contribution_per_order_usd") is not None
-                    else "."
+            refs.append({
+                "source_id": (meta.get("limit") or {}).get("limit_id") or request["case_id"],
+                "detail": (
+                    f"{region} projection for {ad_id}: ${projection.get('reservation_price_usd'):g} "
+                    f"reservation on ${projection.get('historical_spend_usd'):g} historical spend "
+                    f"and {projection.get('historical_outcomes')} historical outcomes gives "
+                    f"{projection.get('projected_outcomes')} projected outcomes"
+                    + (
+                        f" at ${projection.get('signed_contribution_per_order_usd'):g} signed "
+                        f"contribution per order and ${projection.get('incentive_cost_usd'):g} incentive."
+                        if projection.get("signed_contribution_per_order_usd") is not None
+                        else "."
+                    )
                 ),
-            ))
+                "evidence_type": "projected",
+            })
         if metric["qualifying_outcomes"] is not None and not projection:
-            refs.append((
-                meta["outcome_report_ids"][0] if meta["outcome_report_ids"] else request["case_id"],
-                f"{region} qualifying outcome report for {ad_id}: "
+            refs.append({
+                "source_id": meta["outcome_report_ids"][0] if meta["outcome_report_ids"] else request["case_id"],
+                "detail": f"{region} qualifying outcome report for {ad_id}: "
                 f"{metric['qualifying_outcomes']} {request['success_event']} by {request['as_of']}.",
-            ))
+                "evidence_type": "measured",
+            })
         secondary_report = meta["secondary_report"]
         if secondary_report:
             report_id = secondary_report["report_id"]
             if metric["secondary"]["status"] == "confirmed":
-                refs.append((
-                    report_id,
-                    f"{region} {request['secondary_metric']} was "
+                refs.append({
+                    "source_id": report_id,
+                    "detail": f"{region} {request['secondary_metric']} was "
                     f"{secondary_report['numerator']} of {secondary_report['denominator']} "
                     f"over {secondary_report.get('window_days')} days "
                     f"({float(metric['secondary']['value']):.2f}%).",
-                ))
+                    "evidence_type": "measured",
+                })
             elif metric["secondary"]["status"] == "pending":
-                refs.append((
-                    report_id,
-                    f"{region} {request['secondary_metric']} is pending"
+                refs.append({
+                    "source_id": report_id,
+                    "detail": f"{region} {request['secondary_metric']} is pending"
                     + (f". Expected {secondary_report.get('settles_on')}." if secondary_report.get("settles_on") else "."),
-                ))
+                    "evidence_type": "measured",  # pending but from a real report
+                })
         limit_row = meta.get("limit")
         if limit_row:
-            refs.append((
-                limit_row["limit_id"],
-                f"{region} signed cap for {ad_id}: ${float(limit_row['max_spend_usd']):g}. "
+            refs.append({
+                "source_id": limit_row["limit_id"],
+                "detail": f"{region} signed cap for {ad_id}: ${float(limit_row['max_spend_usd']):g}. "
                 f"{_clip(limit_row.get('reason') or '', 180)}",
-            ))
+                "evidence_type": "measured",
+            })
 
     for allocation in plan["allocations"]:
         key = (allocation["scope"]["scope_id"], allocation["ad_variant_id"])
@@ -1665,12 +1867,13 @@ def evidence_refs(
             continue
         scope = metric["_meta"]["scope"]
         for delivery in metric["_meta"]["deliveries"]:
-            refs.append((
-                delivery["delivery_id"],
-                f"{delivery['ad_id']} ran in {_scope_region(scope)} on "
+            refs.append({
+                "source_id": delivery["delivery_id"],
+                "detail": f"{delivery['ad_id']} ran in {_scope_region(scope)} on "
                 f"{delivery['delivery_date']}. ${float(delivery.get('spend_usd') or 0):g} spent, "
                 f"{int(delivery.get('impressions') or 0)} impressions.",
-            ))
+                "evidence_type": "measured",
+            })
 
     for comparison in comparisons:
         if comparison.get("status") != "analyzed":
@@ -1681,35 +1884,65 @@ def evidence_refs(
             f"{result['outcomes'] if result['outcomes'] is not None else 'pending'} outcomes"
             for result in results
         ) + f". Changed: {', '.join(comparison.get('varied') or [])}."
-        refs.append((comparison["comparison_id"], detail))
+        refs.append({
+            "source_id": comparison["comparison_id"],
+            "detail": detail,
+            "evidence_type": "measured",
+        })
         for result in results:
             for report_id in result.get("outcome_report_ids", [])[:1]:
-                refs.append((
-                    report_id,
-                    f"{result['label']} qualifying outcome report used in {comparison['comparison_id']}.",
-                ))
+                refs.append({
+                    "source_id": report_id,
+                    "detail": f"{result['label']} qualifying outcome report used in {comparison['comparison_id']}.",
+                    "evidence_type": "measured",
+                })
             if result.get("secondary_report_id"):
-                refs.append((
-                    result["secondary_report_id"],
-                    f"{result['label']} secondary report used in {comparison['comparison_id']}.",
-                ))
+                refs.append({
+                    "source_id": result["secondary_report_id"],
+                    "detail": f"{result['label']} secondary report used in {comparison['comparison_id']}.",
+                    "evidence_type": "measured",
+                })
+
+    # Proposed comparisons are hypothesized
+    for comparison in comparisons:
+        if comparison.get("status") == "proposed":
+            refs.append({
+                "source_id": f"proposed_{comparison.get('comparison_id') or 'test'}",
+                "detail": f"Proposed two-arm test: {', '.join(comparison.get('arms') or [])}. "
+                f"Varied: {', '.join(comparison.get('varied') or [])}. "
+                f"Held fixed: {', '.join(comparison.get('held_fixed') or [])}. "
+                f"Decision rule: {comparison.get('decision_rule', '')[:200]}.",
+                "evidence_type": "hypothesized",
+            })
 
     for recommendation in creative:
         source_id = recommendation.get("source_id")
         if source_id:
-            refs.append((
-                source_id,
-                recommendation.get("reference")
+            # Determine evidence type based on source
+            ev_type = "measured"
+            if recommendation.get("source_type") in ("vision", "peer"):
+                ev_type = "hypothesized"  # vision analysis or peer creative is not measured causation
+            elif "hypothesis" in (recommendation.get("reason") or "").lower():
+                ev_type = "hypothesized"
+            refs.append({
+                "source_id": source_id,
+                "detail": recommendation.get("reference")
                 or recommendation.get("proposed_change", "")[:120],
-            ))
+                "evidence_type": ev_type,
+            })
 
     ordered: list[dict[str, str]] = []
     seen: set[str] = set()
-    for source_id, detail in refs:
+    for ref in refs:
+        source_id = ref["source_id"]
         if source_id in seen:
             continue
         seen.add(source_id)
-        ordered.append({"source_id": source_id, "detail": detail})
+        ordered.append({
+            "source_id": source_id,
+            "detail": ref["detail"],
+            "evidence_type": ref["evidence_type"],
+        })
     return ordered
 
 
@@ -1736,6 +1969,7 @@ def rationale(
     else:
         parts = []
         pending_notes: list[str] = []
+        uncertainty_notes: list[str] = []
         for allocation in plan["allocations"]:
             key = (allocation["scope"]["scope_id"], allocation["ad_variant_id"])
             metric = plan["metrics"][key]
@@ -1757,10 +1991,29 @@ def rationale(
                     base += f" and ${metric['primary']['value']:.2f} net contribution"
                 parts.append(f"{base} {limit_text}")
             elif objective == "cost_per_outcome":
-                parts.append(
-                    f"{allocation_text} to {metric['ad_variant_id']} in {region} buys outcomes "
-                    f"at ${metric['primary']['value']:.2f} each {limit_text}"
-                )
+                # Feature 4: Include CI info in rationale
+                cpo_text = metric.get("cpo_text", "")
+                if cpo_text and "95% CI" in cpo_text:
+                    parts.append(
+                        f"{allocation_text} to {metric['ad_variant_id']} in {region} buys outcomes "
+                        f"at ${metric['primary']['value']:.2f} each ({cpo_text}) {limit_text}"
+                    )
+                else:
+                    parts.append(
+                        f"{allocation_text} to {metric['ad_variant_id']} in {region} buys outcomes "
+                        f"at ${metric['primary']['value']:.2f} each {limit_text}"
+                    )
+                # Uncertainty check
+                if cpo_text and "95% CI" in cpo_text:
+                    ci_match = re.search(r"95% CI:\s*\$?([\d.]+)[–-]\$?([\d.]+)/outcome", cpo_text)
+                    if ci_match:
+                        lo, hi = float(ci_match.group(1)), float(ci_match.group(2))
+                        point = float(metric['primary']['value'])
+                        if point > 0 and (hi - lo) > point:
+                            uncertainty_notes.append(
+                                f"{metric['ad_variant_id']} in {region}: CPO CI (${lo:.2f}–${hi:.2f}) wider than point estimate (${point:.2f}); "
+                                f"allocation uses conservative upper-bound ranking"
+                            )
             elif objective == "net_value":
                 parts.append(
                     f"{allocation_text} to {metric['ad_variant_id']} in {region}; its observed "
@@ -1782,6 +2035,8 @@ def rationale(
         sentences.append("Fund " + "; ".join(parts) + ".")
         if pending_notes:
             sentences.append("; ".join(pending_notes) + ".")
+        if uncertainty_notes:
+            sentences.append("Uncertainty notes: " + "; ".join(uncertainty_notes) + ".")
 
     if plan["unallocated_budget_usd"] > 0:
         note = (
@@ -1789,9 +2044,15 @@ def rationale(
             if plan["scope_notes"]
             else "no remaining eligible ad/scope pair has settled evidence, cap headroom, and a passing secondary result"
         )
-        sentences.append(
-            f"Keep ${plan['unallocated_budget_usd']:.2f} unallocated because {note}."
-        )
+        # Feature 4: Note if unallocated due to uncertainty
+        if "very wide" in note.lower() or "insufficient evidence" in note.lower() or "pending" in note.lower():
+            sentences.append(
+                f"Keep ${plan['unallocated_budget_usd']:.2f} unallocated because {note} (conservative uncertainty-aware decision)."
+            )
+        else:
+            sentences.append(
+                f"Keep ${plan['unallocated_budget_usd']:.2f} unallocated because {note}."
+            )
     elif plan["allocations"]:
         sentences.append(
             f"The plan commits the full ${float(request['budget_usd']):g} budget and reconciles to zero."

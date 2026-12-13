@@ -50,7 +50,17 @@ This submission implements a **deterministic rule engine** with an optional **ev
 | `vision.py` | Media descriptions (filename heuristic + optional Gemini vision) |
 | `parse.py` | Question parsing (regex fallback + optional Gemini structured extraction) |
 | `gemini_client.py` | Quota-safe client: circuit breaker, prompt/media caches, zero-API fallback |
+| `what_if.py` | **Budget what-if simulator** — explicit reallocations, auto-generated counterfactuals, measured-vs-hypothetical comparison |
 | `evaluator.py` | 8 checks: budget reconciliation, eligibility, caps, citations, rationale consistency, causal claims, comparison arms, test costs, funded ad evidence |
+
+### Budget what-if simulator (`what_if.py`)
+
+A counterfactual decision engine that answers: *if the client moved money between placements, would the plan get better or worse, and why?*
+
+- **Explicit moves**: `move $30 from ad_05 to ad_07` — validated against eligibility, scope caps, signed limits, shared caps, and indivisibility rules
+- **Auto mode**: enumerates feasible alternatives the planner did not choose and ranks them
+- **Honest metrics**: every figure is a *measured* rate from the archive at `as_of`; hypothetical estimates are explicitly labelled and never presented as guaranteed
+- **Baseline preservation**: the original plan is deep-copied before any simulation; rejected moves leave it untouched
 
 ### Deterministic mode (default)
 - **0 external dependencies** — pure Python standard library
@@ -111,6 +121,16 @@ python3 code/main.py
 
 # Verify 37 worked samples against dataset/sample_output.csv
 python3 code/main.py --sample-check
+```
+
+### Budget what-if simulator
+
+```bash
+# Explicit move on one case (requires --case-id or --limit=1)
+python3 code/main.py --what-if "move \$30 from ad_05 to ad_07" --case-id case_38
+
+# Generate alternatives the planner did not choose
+python3 code/main.py --what-if auto --case-id case_38
 ```
 
 ### Enhanced mode (Gemini vision + creative intelligence)

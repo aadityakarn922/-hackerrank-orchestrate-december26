@@ -33,6 +33,16 @@ from agent.narrative import (  # noqa: E402
     rationale,
 )
 from agent.planner import metric_list, plan as build_plan  # noqa: E402
+from agent.what_if import (  # noqa: E402
+    Move,
+    compare_plans,
+    format_counterfactuals,
+    format_report,
+    generate_counterfactuals,
+    parse_moves,
+    simulate_reallocation,
+    summarize_plan,
+)
 
 # Enhanced mode imports (lazy-loaded when --enhanced is used)
 def _get_enhanced_creative():
@@ -176,6 +186,66 @@ def sample_check(archive, dataset: str) -> int:
     return failures
 
 
+def run_what_if(archive, args) -> int:
+    """Run a what-if simulation for one request."""
+    if args.what_if == "auto":
+        # Generate alternatives for a single case
+        if args.case_id:
+            requests = [r for r in read_requests(
+                args.requests or os.path.join(args.dataset, "marketing_requests.csv")
+            ) if r["case_id"] == args.case_id]
+        elif args.limit == 1:
+            requests = read_requests(
+                args.requests or os.path.join(args.dataset, "marketing_requests.csv")
+            )[:1]
+        else:
+            print("error: --what-if auto requires --case-id or --limit=1", file=sys.stderr)
+            return 1
+        if not requests:
+            print(f"error: no request found for case_id={args.case_id}", file=sys.stderr)
+            return 1
+        request = requests[0]
+        baseline = build_plan(archive, request)
+        candidates = generate_counterfactuals(archive, request, baseline)
+        print(format_counterfactuals(candidates, request))
+        return 0
+
+    # Explicit moves
+    moves = parse_moves(args.what_if)
+    if not moves:
+        print(f"error: could not parse moves from: {args.what_if}", file=sys.stderr)
+        return 1
+
+    if args.case_id:
+        requests = [r for r in read_requests(
+            args.requests or os.path.join(args.dataset, "marketing_requests.csv")
+        ) if r["case_id"] == args.case_id]
+    elif args.limit == 1:
+        requests = read_requests(
+            args.requests or os.path.join(args.dataset, "marketing_requests.csv")
+        )[:1]
+    else:
+        print("error: --what-if with explicit moves requires --case-id or --limit=1", file=sys.stderr)
+        return 1
+    if not requests:
+        print(f"error: no request found for case_id={args.case_id}", file=sys.stderr)
+        return 1
+
+    request = requests[0]
+    baseline = build_plan(archive, request)
+    counterfactual, rejections = simulate_reallocation(archive, request, baseline, moves)
+
+    if rejections:
+        print("Rejected moves:")
+        for r in rejections:
+            print(f"  ! {r.move.describe()}: {r.reason}")
+        print("")
+
+    comparison = compare_plans(archive, request, baseline, counterfactual, moves)
+    print(format_report(comparison, request))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", default=os.path.join(os.path.dirname(HERE), "dataset"))
@@ -185,6 +255,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sample-check", action="store_true", help="verify against the 37 worked samples")
     parser.add_argument("--no-eval", action="store_true", help="skip the evaluator reports")
     parser.add_argument("--enhanced", action="store_true", help="enable LLM vision/creative features (requires GEMINI_API_KEY)")
+    parser.add_argument("--what-if", metavar="MOVE", default=None,
+                        help=("run a what-if simulation for one request; "
+                              "format: \"move $30 from ad_05 to ad_07\" "
+                              "or \"auto\" to generate alternatives"))
+    parser.add_argument("--case-id", default=None, help="case_id for --what-if (required unless --limit=1)")
     args = parser.parse_args(argv)
 
     # Set global enhanced mode flag
@@ -195,6 +270,9 @@ def main(argv: list[str] | None = None) -> int:
     archive = load_archive(args.dataset)
     if args.sample_check:
         return 1 if sample_check(archive, args.dataset) else 0
+
+    if args.what_if:
+        return run_what_if(archive, args)
 
     request_path = args.requests or os.path.join(args.dataset, "marketing_requests.csv")
     requests = read_requests(request_path)

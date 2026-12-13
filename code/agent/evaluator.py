@@ -309,12 +309,22 @@ def _check_evidence_refs(
     archive: Archive, request: dict[str, Any], plan: dict[str, Any],
     creative: list[dict[str, Any]], refs: list[dict[str, Any]], errors: list[str]
 ) -> None:
-    """Validate that every funded ad has an evidence ref, and every creative has a ref."""
+    """Validate that every funded ad has an evidence ref, and every creative has a ref.
+
+    Feature 5: Evidence traceability - also validate evidence types and ref resolution.
+    """
     funded_ads = {
         (a["scope"]["scope_id"], a["ad_variant_id"])
         for a in plan.get("allocations", [])
     }
     ref_sources = {ref.get("source_id") for ref in refs if ref.get("source_id")}
+
+    # Build set of all valid source IDs in the archive
+    archive_ids = valid_source_ids(archive)
+
+    # Valid evidence types
+    valid_evidence_types = {"measured", "estimated", "hypothesized", "projected"}
+
     for scope_id, ad_id in funded_ads:
         metric = plan["metrics"].get((scope_id, ad_id))
         if not metric:
@@ -326,11 +336,326 @@ def _check_evidence_refs(
         cited = delivery_ids | outcome_ids | ({secondary_id} if secondary_id else set())
         if not (cited & ref_sources):
             errors.append(f"funded ad {ad_id} in {scope_id} has no evidence ref cited")
+
     # Each creative recommendation should have a matching evidence ref
     for c in creative:
         sid = c.get("source_id")
         if sid and sid not in ref_sources:
             errors.append(f"creative recommendation cites source {sid} not in evidence_refs")
+
+    # Feature 5: Validate evidence refs resolve to actual archive records
+    for index, ref in enumerate(refs):
+        source_id = ref.get("source_id")
+        if not source_id:
+            errors.append(f"evidence ref {index} has no source_id")
+            continue
+
+        # Check source_id resolves (allow proposed_* for hypothesized tests)
+        # Allow "proposed_test" and "proposed_<id>" formats from evidence_refs
+        if not (source_id.startswith("proposed_") or source_id in archive_ids):
+            errors.append(f"evidence ref {index} cites unknown source {source_id}")
+
+        # Validate evidence_type if present
+        ev_type = ref.get("evidence_type")
+        if ev_type and ev_type not in valid_evidence_types:
+            errors.append(f"evidence ref {index} has invalid evidence_type '{ev_type}' (must be one of {sorted(valid_evidence_types)})")
+
+        # Check that "measured" refs actually cite measured data
+        if ev_type == "measured" and not source_id.startswith("proposed_"):
+            # Verify the source exists in archive
+            if source_id not in archive_ids:
+                errors.append(f"evidence ref {index} claims 'measured' but source {source_id} not found in archive")
+
+        # Check that "projected" refs cite projection data
+        if ev_type == "projected":
+            # Should reference a limit with projection
+            if not any(source_id == limit_id for limit_id in
+                      {l.get("limit_id") for scope_limits in archive.limits.values() for l in scope_limits}):
+                # Allow case_id for projection refs that use the request case
+                if source_id != request["case_id"]:
+                    errors.append(f"evidence ref {index} claims 'projected' but source {source_id} is not a known limit_id")
+
+        # Check that "hypothesized" refs are for proposed tests or creative hypotheses
+        if ev_type == "hypothesized":
+            if not (source_id.startswith("proposed_") or
+                    source_id in archive.ads or
+                    source_id in archive_ids):
+                errors.append(f"evidence ref {index} claims 'hypothesized' but source {source_id} is not a valid hypothesis anchor")
+
+        # Ensure detail is present and non-empty
+        if not str(ref.get("detail") or "").strip():
+            errors.append(f"evidence ref {index} has empty detail")
+
+
+def _check_statistical_validity(
+    archive: Archive, request: dict[str, Any], plan: dict[str, Any],
+    comparisons: list[dict[str, Any]], errors: list[str]
+) -> None:
+    """Feature 3 Phase 4: Validate statistical comparison validity.
+
+    Checks:
+    - CI overlap consistency with hypothesis tests
+    - p-value thresholds (0.05 for significance)
+    - MDE reporting at 80% power
+    - Proper handling of pending/insufficient data
+    """
+    for index, comparison in enumerate(comparisons):
+        if comparison.get("status") != "analyzed":
+            continue
+
+        stats = comparison.get("_statistics", {})
+        if not stats:
+            continue
+
+        arm_stats = stats.get("arm_stats", [])
+        comparisons_list = stats.get("comparisons", [])
+        overall = stats.get("overall", {})
+
+        # Check that arm_stats have proper CI data for cost_per_outcome objective
+        if request["objective"] == "cost_per_outcome":
+            for arm in arm_stats:
+                cpo_text = arm.get("cpo_text", "")
+                if cpo_text and "95% CI" in cpo_text:
+                    # Parse CI bounds
+                    ci_match = re.search(r"95% CI:\s*\$?([\d.]+)[–-]\$?([\d.]+)/outcome", cpo_text)
+                    if ci_match:
+                        lo, hi = float(ci_match.group(1)), float(ci_match.group(2))
+                        point = arm.get("cpo_rate")
+                        if point is not None:
+                            if lo >= hi:
+                                errors.append(f"comparison {index}: arm {arm['name']} CI bounds invalid (lo={lo} >= hi={hi})")
+                            if point < lo or point > hi:
+                                errors.append(f"comparison {index}: arm {arm['name']} point estimate ${point:.2f} outside CI [${lo:.2f}, ${hi:.2f}]")
+
+        # Validate two-proportion tests
+        for cmp in comparisons_list:
+            prop_test = cmp.get("prop_test")
+            if prop_test:
+                status = prop_test.get("status")
+                p_val = prop_test.get("p_value")
+                z_val = prop_test.get("z")
+                ci_diff = prop_test.get("ci_diff")
+
+                if status == "significant_better" or status == "significant_worse":
+                    # Significant result must have p < 0.05 and non-zero z
+                    if p_val is None or p_val >= 0.05:
+                        errors.append(f"comparison {index}: {status} but p_value={p_val} (should be < 0.05)")
+                    if z_val is None or z_val == 0:
+                        errors.append(f"comparison {index}: {status} but z={z_val} (should be non-zero)")
+                    # CI for difference should not contain 0
+                    if ci_diff and ci_diff[0] is not None and ci_diff[1] is not None:
+                        if ci_diff[0] <= 0 <= ci_diff[1]:
+                            errors.append(f"comparison {index}: significant result but CI for difference contains 0: {ci_diff}")
+                elif status == "inconclusive":
+                    # Inconclusive is OK - no assertion needed
+                    pass
+                else:
+                    errors.append(f"comparison {index}: unknown prop_test status '{status}'")
+
+            # Check secondary metric comparison
+            sec_test = cmp.get("secondary_test")
+            if sec_test:
+                sec_status = sec_test.get("status")
+                if sec_status not in ("significantly_higher", "significantly_lower", "inconclusive"):
+                    errors.append(f"comparison {index}: unknown secondary_test status '{sec_status}'")
+
+        # Check overall verdict consistency
+        overall_verdict = overall.get("overall_verdict", "inconclusive")
+        has_significant = any(
+            c.get("prop_test", {}).get("status") in ("significant_better", "significant_worse")
+            for c in comparisons_list
+        )
+        has_insufficient = overall.get("has_insufficient_evidence", False)
+
+        if overall_verdict == "inconclusive_pending" and not has_insufficient:
+            errors.append(f"comparison {index}: overall_verdict=inconclusive_pending but no insufficient evidence flag")
+        if overall_verdict in ("better", "worse") and not has_significant:
+            errors.append(f"comparison {index}: overall_verdict={overall_verdict} but no significant prop_test found")
+
+
+def _check_uncertainty_handling(
+    archive: Archive, request: dict[str, Any], plan: dict[str, Any],
+    errors: list[str]
+) -> None:
+    """Feature 3 Phase 4: Validate uncertainty-aware decision handling.
+
+    Checks:
+    - Wide CI detection (5x point estimate threshold)
+    - Pending outcome deferral
+    - Zero outcomes with spend rejection
+    - is_fundable respects uncertainty gates
+    """
+    from .planner import is_fundable, excluded_reason
+
+    for key, metric in plan.get("metrics", {}).items():
+        fundable = is_fundable(metric)
+        reason = excluded_reason(metric)
+
+        # Check wide CI handling - only for cost_per_outcome objective
+        if request["objective"] == "cost_per_outcome":
+            cpo_text = metric.get("cpo_text", "")
+            if cpo_text and "95% CI" in cpo_text:
+                ci_match = re.search(r"95% CI:\s*\$?([\d.]+)[–-]\$?([\d.]+)/outcome", cpo_text)
+                if ci_match:
+                    lo, hi = float(ci_match.group(1)), float(ci_match.group(2))
+                    point = metric["primary"]["value"]
+                    if point and point > 0 and (hi - lo) > 5 * point:
+                        # Very wide CI - should not be fundable
+                        if fundable:
+                            errors.append(f"metric {key}: very wide CI (width ${hi-lo:.2f} > 5x point ${point:.2f}) but is_fundable=True")
+                        # Reason should mention the wide CI
+                        if not any(word in reason.lower() for word in ["wide", "insufficient", "spans", "ci"]):
+                            errors.append(f"metric {key}: wide CI but excluded_reason doesn't mention it: {reason}")
+                    elif point and point > 0 and (hi - lo) > point:
+                        # Moderately wide CI - should be noted
+                        # Reason should mention the CI (spans, wider, CI, etc.)
+                        if not any(word in reason.lower() for word in ["wider", "wide", "spans", "ci"]):
+                            errors.append(f"metric {key}: CI wider than point estimate but excluded_reason doesn't mention it: {reason}")
+
+        # Check pending outcomes handling
+        if metric["_meta"].get("outcome_pending") and not metric["_meta"].get("outcome_confirmed"):
+            if fundable:
+                errors.append(f"metric {key}: pending outcomes but is_fundable=True")
+            if "pending" not in reason.lower():
+                errors.append(f"metric {key}: pending outcomes but excluded_reason doesn't mention it: {reason}")
+
+        # Check zero outcomes with spend
+        if metric.get("qualifying_outcomes") == 0 and metric.get("spend_usd", 0) > 0:
+            if fundable:
+                errors.append(f"metric {key}: zero outcomes with spend but is_fundable=True")
+            # Reason should mention zero outcomes
+            if "zero" not in reason.lower() and "conservation" not in reason.lower() and "settled" not in reason.lower():
+                errors.append(f"metric {key}: zero outcomes with spend but excluded_reason doesn't mention it: {reason}")
+
+
+def _check_experiment_prioritization(
+    archive: Archive, request: dict[str, Any], plan: dict[str, Any],
+    comparisons: list[dict[str, Any]], errors: list[str]
+) -> None:
+    """Feature 3 Phase 4: Validate experiment prioritization factors.
+
+    Checks that prioritization scores include all 6 factors and are in valid range.
+    """
+    from .statistics import prioritize_experiments
+
+    analyzed_comparisons = [c for c in comparisons if c.get("status") == "analyzed"]
+    if not analyzed_comparisons:
+        return
+
+    prioritized = prioritize_experiments(analyzed_comparisons, request)
+
+    for index, cmp in enumerate(prioritized):
+        score = cmp.get("priority_score")
+        factors = cmp.get("priority_factors", {})
+
+        if score is None:
+            errors.append(f"prioritized comparison {index}: missing priority_score")
+            continue
+
+        if not (0.0 <= score <= 1.0):
+            errors.append(f"prioritized comparison {index}: priority_score={score} out of range [0,1]")
+
+        expected_factors = {"evidence_gap", "sample_size", "potential_impact",
+                           "confounding_penalty", "pending_resolution", "mde_ratio"}
+        missing = expected_factors - set(factors.keys())
+        if missing:
+            errors.append(f"prioritized comparison {index}: missing priority factors: {missing}")
+
+        for factor, value in factors.items():
+            if factor == "confounding_penalty":
+                if value not in (0.0, 0.5, 1.0):
+                    errors.append(f"prioritized comparison {index}: confounding_penalty={value} should be 0.0, 0.5, or 1.0")
+            elif factor == "pending_resolution":
+                if value not in (0.0, 1.0):
+                    errors.append(f"prioritized comparison {index}: pending_resolution={value} should be 0.0 or 1.0")
+            else:
+                if not (0.0 <= value <= 1.0):
+                    errors.append(f"prioritized comparison {index}: {factor}={value} out of range [0,1]")
+
+
+def _check_nlp_parsing(
+    archive: Archive, request: dict[str, Any], row: dict[str, Any],
+    errors: list[str]
+) -> None:
+    """Feature 6: Validate natural-language parsing behavior.
+
+    Checks:
+    - parse_question returns TestSpec with proper structure
+    - Ambiguous requests don't produce false positives
+    - Deterministic fallback works without API key
+    """
+    from agent.parse import parse_question
+
+    question = request.get("question", "")
+    brief = archive.briefs.get(request.get("campaign_id", ""), "")
+
+    spec = parse_question(question, brief)
+
+    # Validate TestSpec structure
+    required_fields = ["wants_test", "wants_analyzed", "wants_creative", "varied_element",
+                      "held_fixed", "arms", "source"]
+    for field in required_fields:
+        if not hasattr(spec, field):
+            errors.append(f"parse_question: TestSpec missing field '{field}'")
+
+    # Check source is valid
+    if spec.source not in ("regex", "llm"):
+        errors.append(f"parse_question: invalid source '{spec.source}'")
+
+    # Check for false positives on common non-test patterns
+    # These patterns use "test" in non-test contexts (sandbox, mode, etc.)
+    # "test drives" is legitimate marketing language and is NOT a false positive
+    false_positive_patterns = [
+        r"test[- ]mode", r"passes? the test\b(?!\\s+drive)", r"test failure",
+        r"sandbox test", r"tested\b(?!\\s+drive)", r"test[- ]driven(?!\\s+drive)"
+    ]
+    for pattern in false_positive_patterns:
+        if re.search(pattern, question, re.I) and spec.wants_test:
+            # Only flag if it's the ONLY test indicator and not about actual testing
+            has_test_keywords = bool(re.search(
+                r"\bA/B\b|\bcreative\b|\bcomparison\b|\bcopy\b|\bopening\b|\bmessage\b"
+                r"|\bimage\b|\bvideo\b|\baudience\b|\bexperiment\b", question, re.I))
+            if not has_test_keywords:
+                errors.append(f"parse_question: possible false positive on '{pattern}' for wants_test")
+
+    # Verify conditional_on_zero is only set for explicit zero-count conditions
+    if spec.conditional_on_zero:
+        if not re.search(r"settled count of zero|count of zero|cohort .*?zero|only if .*?zero", question, re.I):
+            errors.append(f"parse_question: conditional_on_zero=True but no zero-count condition in question")
+
+
+def _check_reproducibility(
+    archive: Archive, request: dict[str, Any], plan: dict[str, Any],
+    errors: list[str]
+) -> None:
+    """Feature 3 Phase 4: Validate that planner output is deterministic.
+
+    Runs the planner twice and compares outputs.
+    """
+    from .planner import plan as build_plan
+
+    # Run planner twice
+    result1 = build_plan(archive, request)
+    result2 = build_plan(archive, request)
+
+    # Compare allocations
+    alloc1 = json.dumps(result1["allocations"], sort_keys=True)
+    alloc2 = json.dumps(result2["allocations"], sort_keys=True)
+    if alloc1 != alloc2:
+        errors.append(f"reproducibility: allocations differ between runs: {alloc1} vs {alloc2}")
+
+    # Compare unallocated budget
+    if result1["unallocated_budget_usd"] != result2["unallocated_budget_usd"]:
+        errors.append(f"reproducibility: unallocated differs: {result1['unallocated_budget_usd']} vs {result2['unallocated_budget_usd']}")
+
+    # Compare metrics (primary values and statuses)
+    for key in set(result1["metrics"].keys()) | set(result2["metrics"].keys()):
+        m1 = result1["metrics"].get(key, {})
+        m2 = result2["metrics"].get(key, {})
+        if m1.get("primary", {}).get("value") != m2.get("primary", {}).get("value"):
+            errors.append(f"reproducibility: metric {key} primary value differs: {m1.get('primary',{}).get('value')} vs {m2.get('primary',{}).get('value')}")
+        if m1.get("primary", {}).get("status") != m2.get("primary", {}).get("status"):
+            errors.append(f"reproducibility: metric {key} primary status differs: {m1.get('primary',{}).get('status')} vs {m2.get('primary',{}).get('status')}")
 
 
 def evaluate_row(archive: Archive, request: dict[str, Any], row: dict[str, Any], known_ids: set[str]) -> dict[str, Any]:
@@ -502,6 +827,21 @@ def evaluate_row(archive: Archive, request: dict[str, Any], row: dict[str, Any],
     _check_rationale(archive, request, row, recomputed, errors)
     _check_evidence_refs(archive, request, recomputed, creative, refs, errors)
 
+    # Feature 3 Phase 4: Statistical validity
+    _check_statistical_validity(archive, request, recomputed, comparisons, errors)
+
+    # Feature 3 Phase 4: Uncertainty handling
+    _check_uncertainty_handling(archive, request, recomputed, errors)
+
+    # Feature 3 Phase 4: Experiment prioritization
+    _check_experiment_prioritization(archive, request, recomputed, comparisons, errors)
+
+    # Feature 6: NLP parsing validation
+    _check_nlp_parsing(archive, request, row, errors)
+
+    # Feature 3 Phase 4: Reproducibility
+    _check_reproducibility(archive, request, recomputed, errors)
+
     if not str(row.get("rationale") or "").strip():
         errors.append("rationale is empty")
     if not refs:
@@ -509,8 +849,11 @@ def evaluate_row(archive: Archive, request: dict[str, Any], row: dict[str, Any],
     for index, ref in enumerate(refs):
         if not isinstance(ref, dict) or not str(ref.get("detail") or "").strip():
             errors.append(f"evidence ref {index} has no detail")
-        if isinstance(ref, dict) and ref.get("source_id") not in known_ids:
-            errors.append(f"evidence ref {index} cites unknown source {ref.get('source_id')}")
+        if isinstance(ref, dict):
+            source_id = ref.get("source_id")
+            # Allow proposed_test and proposed_* for hypothesized tests
+            if source_id and not (source_id.startswith("proposed_") or source_id in known_ids):
+                errors.append(f"evidence ref {index} cites unknown source {source_id}")
 
     steps.append(f"retrieved brief {request['campaign_id']} and {len(scopes)} eligible scope(s)")
     steps.append(f"computed {len(metrics)} ad/scope evidence rows at {request['as_of']}")

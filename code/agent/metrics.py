@@ -15,6 +15,7 @@ import re
 from typing import Any
 
 from .data import Archive
+from .statistics import _cost_per_outcome_uncertainty
 
 
 def unit_value_map(request: dict[str, Any]) -> dict[str, float]:
@@ -245,6 +246,19 @@ def build_metric(
         "operator": request["secondary_operator"],
         "meets_limit": meets,
     }
+    # Cost-per-outcome uncertainty interval (Feature 4: uncertainty-aware decisions)
+    cpo_text = ""
+    if objective == "cost_per_outcome" and outcomes["confirmed"] and outcomes["total"] > 0:
+        cpo_res = _cost_per_outcome_uncertainty(spend, outcomes["total"])
+        rate = cpo_res["rate"]
+        if cpo_res["ci"] and cpo_res["ci"][0] is not None and cpo_res["ci"][1] is not None:
+            lo, hi = cpo_res["ci"]
+            cpo_text = f"${rate:.2f}/outcome  95% CI: ${lo:.2f}–${hi:.2f}/outcome"
+        elif cpo_res["rate"] is not None:
+            cpo_text = f"${cpo_res['rate']:.2f}/outcome"
+        else:
+            cpo_text = "undefined (zero outcomes)"
+
     metric = {
         "ad_variant_id": ad_id,
         "scope": {"scope_id": scope["scope_id"]},
@@ -257,6 +271,7 @@ def build_metric(
             "status": status,
         },
         "secondary": secondary_out,
+        "cpo_text": cpo_text,
     }
     metric["_meta"] = {
         "scope": scope,
