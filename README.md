@@ -307,3 +307,14 @@ chat_transcript.zip
 ## License
 
 This project is a submission for the HackerRank Orchestrate December 2026 challenge.
+
+
+Building **AdRank Agent** was a valuable hands-on experience in applying AI, data analysis, statistical reasoning, and software engineering to a real-world marketing decision problem.
+
+Throughout the HackerRank Orchestrate challenge, I developed a system that goes beyond simple campaign ranking by combining performance analysis, budget allocation, statistical intelligence, what-if simulations, creative insights, and explainable recommendations.
+
+I also extended the project with an interactive Streamlit dashboard and Ask AdRank, making the system easier to explore and understand.
+
+This journey strengthened my understanding of designing modular systems, making evidence-based decisions, handling uncertainty, testing edge cases, and turning technical ideas into practical applications.
+
+**The challenge is complete, but the learning continues.**
